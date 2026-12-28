@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f1e9">
+  <title>Daymark — Small steps, kept daily</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Daymark home">
+        <span class="brand-mark">d<span>.</span></span>
+        <span class="brand-name">daymark</span>
+      </a>
+      <div class="side-label">YOUR SPACE</div>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a class="nav-link active" href="#today"><span class="nav-icon">◷</span> Today <span class="nav-count" id="navTodayCount">0</span></a>
+        <a class="nav-link" href="#habits"><span class="nav-icon">▦</span> All habits</a>
+      </nav>
+      <div class="sidebar-note">
+        <span class="note-spark">✳</span>
+        <p>Consistency isn't loud. It's the quiet thing you do again tomorrow.</p>
+        <span class="note-credit">A LITTLE REMINDER</span>
+      </div>
+      <div class="sidebar-bottom">
+        <span class="live-dot"></span>
+        <span>YOUR OWN LITTLE CORNER</span>
+      </div>
+    </aside>
+
+    <main class="main-content" id="today">
+      <header class="topbar">
+        <div class="date-label" id="todayDate">YOUR DAILY CHECK-IN</div>
+        <button class="text-button" id="resetDayBtn" type="button" title="Clear today's completions">Reset today ↺</button>
+      </header>
+
+      <section class="welcome">
+        <div>
+          <p class="eyebrow">A FRESH PAGE, EVERY DAY</p>
+          <h1>Make today<br><em>count.</em></h1>
+          <p class="welcome-copy">A few promises to yourself. Nothing more, nothing less.</p>
+        </div>
+        <div class="date-stamp" aria-label="Today's date">
+          <span class="stamp-day" id="stampDay">27</span>
+          <span class="stamp-month" id="stampMonth">DEC</span>
+          <span class="stamp-line"></span>
+          <span class="stamp-year" id="stampYear">2026</span>
+        </div>
+      </section>
+
+      <section class="progress-panel" aria-label="Daily progress">
+        <div class="progress-top">
+          <div>
+            <span class="section-kicker">YOUR MOMENTUM</span>
+            <h2><span id="completedCount">0</span><span class="muted-count"> / <span id="totalCount">0</span> done</span></h2>
+          </div>
+          <div class="progress-percent" id="progressPercent">0%</div>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="progress-foot">
+          <span id="progressMessage">Start small. Your first check is waiting.</span>
+          <span class="mono" id="remainingCount">0 LEFT</span>
+        </div>
+      </section>
+
+      <section class="week-section" aria-label="Weekly habit calendar">
+        <div class="week-heading">
+          <div>
+            <span class="section-kicker">YOUR WEEK AT A GLANCE</span>
+            <h2>This week<span class="heading-period">.</span></h2>
+            <p class="week-subtitle" id="weekRange">See how you showed up, one day at a time.</p>
+          </div>
+          <div class="week-controls">
+            <button class="week-arrow" id="prevWeekBtn" type="button" aria-label="Previous week">‹</button>
+            <button class="week-today" id="todayBtn" type="button">Today</button>
+            <button class="week-arrow" id="nextWeekBtn" type="button" aria-label="Next week">›</button>
+          </div>
+        </div>
+        <div class="week-grid" id="weekGrid"></div>
+        <p class="week-hint">Choose a day to view or update its habits.</p>
+      </section>
+
+      <section class="habits-section" id="habits">
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker">THE DAILY LIST</span>
+            <h2>Your habits<span class="heading-period">.</span></h2>
+          </div>
+          <button class="add-button" id="openAddBtn" type="button"><span>＋</span> Add a habit</button>
+        </div>
+
+        <div class="filter-row" role="group" aria-label="Filter habits">
+          <button class="filter-chip selected" data-filter="all" type="button">All habits</button>
+          <button class="filter-chip" data-filter="open" type="button">To do</button>
+          <button class="filter-chip" data-filter="done" type="button">Completed</button>
+        </div>
+
+        <div class="habit-list" id="habitList" aria-live="polite"></div>
+        <div class="empty-state" id="emptyState" hidden>
+          <div class="empty-symbol">＋</div>
+          <h3>Make room for a good habit.</h3>
+          <p>Add one small thing you'd like to show up for today.</p>
+          <button class="text-button" id="emptyAddBtn" type="button">Create your first habit ↗</button>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span>DAYMARK <span class="footer-dot">•</span> BUILT FOR THE EVERYDAY</span>
+        <span id="footerHabitCount">0 HABITS IN YOUR LIST</span>
+      </footer>
+    </main>
+  </div>
+
+  <dialog class="habit-dialog" id="habitDialog">
+    <form id="habitForm" method="dialog">
+      <div class="dialog-top">
+        <div>
+          <span class="section-kicker">A PROMISE TO YOURSELF</span>
+          <h2>New habit<span class="heading-period">.</span></h2>
+        </div>
+        <button class="close-button" id="closeDialogBtn" type="button" aria-label="Close">×</button>
+      </div>
+      <label for="habitName">What would you like to do?</label>
+      <input id="habitName" name="habitName" maxlength="42" placeholder="e.g. Read 10 pages" required autocomplete="off">
+      <label for="habitCategory">Pick a corner of life</label>
+      <select id="habitCategory" name="habitCategory">
+        <option value="Mind">Mind</option>
+        <option value="Body">Body</option>
+        <option value="Growth">Growth</option>
+        <option value="Life">Life</option>
+      </select>
+      <div class="dialog-actions">
+        <button class="cancel-button" id="cancelDialogBtn" type="button">Maybe later</button>
+        <button class="save-button" type="submit">Add to my day <span>↗</span></button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="daymark.js" defer></script>
+</body>
+</html>
